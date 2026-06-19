@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stop Watch</title>
+    <style>
+        
+        body{
+            display:flex;
+            justify-content: center;
+            align-items: center;
+            height:100vh;
+            flex-direction: column;
+
+        }
+        h1{
+            font-size: 60px;
+            text-align: center;
+        }
+        button{
+            background-color: rgb(199, 179, 242);
+            font-size:20px;
+            padding: 10px 20px;
+            margin:10px;
+            transition: 0.2ms;
+        }
+        .container{
+            border: 5px solid black;
+            border-radius: 20px;
+            box-sizing: border-box;
+            padding:20px;
+            margin:20px;
+            background-color: beige;
+        }
+        button:hover{
+            background-color: black;
+            color: white;
+        }
+    </style>
+    
+</head>
+<body>
+    <h1>Stop Watch</h1>
+    <div class="container">
+
+        <h1 id="timer">0</h1>
+        <div>
+            <button onclick="start()">Start</button>
+            <button onclick="stop()">Stop</button>
+            <button onclick="reset()">Reset</button>
+        </div>
+    </div>
+   
+    <script>
+        let count=0;
+        let timer;
+        function start(){
+            timer=setInterval(()=>{
+                count++;
+                document.getElementById("timer").innerText=count;
+            }, 1000);
+        }
+
+        function stop(){
+            clearInterval(timer);
+        }
+        function reset(){
+            clearInterval(timer);
+            count=0;
+            document.getElementById("timer").textContent=count;
+        }
+    </script>
+</html>
